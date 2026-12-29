@@ -35,36 +35,82 @@ for(const project of config.projects || []) {
 const examples = [
   {
     name: 'Parkside Auto', area: 'Salt Lake', art: 'car', tint: '#ffebd4',
-    guide: 'Book a car service as a customer. Then see how the garage owner confirms it.',
+    guide: 'Book a service as a customer, then confirm it as the garage owner.',
+    ownerGuide: 'You’re the garage owner. Check the service and time, then confirm the booking.',
+    resultGuide: 'Your customer gets a booking summary with the price, location and expected finish time.',
     title: 'Choose a service', item: 'Service',
-    items: [['Car wash', 399], ['AC check', 599], ['Oil change', 1299]],
-    choices: ['10 am', '1 pm', '4 pm'], when: 'tomorrow',
+    items: [
+      {name: 'Car wash', price: 399, minutes: 30, detail: 'Exterior foam wash, wheel cleaning and a hand dry.'},
+      {name: 'AC check', price: 599, minutes: 45, detail: 'Cooling test, vent check and leak inspection. Repairs and gas refills cost extra.'},
+      {name: 'Oil change', price: 1299, minutes: 60, detail: 'Includes up to 3 litres of engine oil, a new oil filter and labour.'}
+    ],
+    choices: [10, 13, 16],
     request: 'Request booking', incoming: 'New booking request', action: 'Confirm booking',
-    done: 'Booking confirmed', next: 'The customer now has a time to bring in their car.'
+    done: 'Booking confirmed', next: 'Bring your car 10 minutes early and pay at the garage after the service.'
   },
   {
     name: 'Banyan Classes', area: 'New Town', art: 'books', tint: '#deeaf9',
     guide: 'Choose a free trial class as a student. Then reserve the seat as the centre owner.',
+    ownerGuide: 'You run the centre. Check the student’s subject and preferred time, then reserve a seat.',
+    resultGuide: 'The student gets a class schedule, the centre location and a short list of what to bring.',
     title: 'Choose a free trial', item: 'Class',
-    items: [['Class 10 maths', 0], ['Class 12 physics', 0], ['Spoken English', 0]],
-    choices: ['3 pm', '5 pm', '7 pm'], when: 'tomorrow',
+    items: [
+      {name: 'Class 10 maths', price: 0, minutes: 60, detail: 'Solve quadratic equations with a teacher and practise two exam questions.'},
+      {name: 'Class 12 physics', price: 0, minutes: 60, detail: 'Explore electric circuits and work through a sample board exam problem.'},
+      {name: 'Spoken English', price: 0, minutes: 45, detail: 'Practise introductions in pairs and get personal feedback on pronunciation.'}
+    ],
+    choices: [15, 17, 19],
     request: 'Request a seat', incoming: 'New trial request', action: 'Reserve seat',
-    done: 'Seat reserved', next: 'The student now knows when to attend their free trial.'
+    done: 'Seat reserved', next: 'Bring a notebook and pen. Check in at reception 5 minutes before class.'
   },
   {
     name: 'Fold & Pack', area: 'Topsia', art: 'boxes', tint: '#e0efdf',
-    guide: 'Choose boxes for a bulk order. Then see how the supplier works out the price and sends a quote.',
+    guide: 'Choose a box size and quantity. See the price update, then send the quote as the supplier.',
+    ownerGuide: 'You’re the supplier. Check the order size, total and pickup time before sending your quote.',
+    resultGuide: 'The buyer gets an itemised quote and a pickup estimate before committing to an order.',
     title: 'Choose a box size', item: 'Product',
-    items: [['Small box', 8], ['Medium box', 12], ['Large box', 18]],
-    choices: ['100', '250', '500'], unit: 'boxes',
+    items: [
+      {name: 'Small box', price: 8, size: '20 × 15 × 10 cm', detail: 'Lightweight 3-ply cardboard for jewellery, soaps and small gifts.'},
+      {name: 'Medium box', price: 12, size: '30 × 25 × 15 cm', detail: '3-ply cardboard for folded clothing, books and gift sets.'},
+      {name: 'Large box', price: 18, size: '40 × 30 × 20 cm', detail: 'Reinforced 5-ply cardboard for larger parcels and bundled orders.'}
+    ],
+    choices: [100, 250, 500], unit: 'boxes',
     request: 'Request a quote', incoming: 'New quote request', action: 'Send quote',
-    done: 'Quote sent', next: 'The buyer can now review the total before placing an order.'
+    done: 'Quote sent', next: 'This quote is valid for 7 days. Pickup is free. Delivery costs extra. No order has been placed.'
   }
 ];
 const tabs = [...byId('types').querySelectorAll('button')];
 const panel = byId('demoPanel');
 const rupees = price => price ? '₹' + price.toLocaleString('en-IN') : 'Free';
-let business, item, choice;
+let business, item, choice, appointmentDay;
+
+function tomorrowInKolkata() {
+  return new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short'
+  }).format(Date.now() + 86400000);
+}
+
+function clock(minutes) {
+  const hour = Math.floor(minutes / 60);
+  const part = minutes % 60;
+  return (hour % 12 || 12) + (part ? ':' + String(part).padStart(2, '0') : '') + (hour < 12 ? ' am' : ' pm');
+}
+
+function timeRange() {
+  return clock(choice * 60) + ' – ' + clock(choice * 60 + item.minutes);
+}
+
+function pickupTime() {
+  return (choice === 500 ? '4–5' : '2–3') + ' working days';
+}
+
+function itemInfo(product) {
+  return product.size || product.minutes + ' min';
+}
+
+function amount() {
+  return rupees(item.price * (business.unit ? choice : 1));
+}
 
 function button(text, style, handle) {
   const node = el('button', text);
@@ -86,7 +132,6 @@ function screen(title, focus = true) {
 function showBusiness(index) {
   business = examples[index];
   tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === index)));
-  byId('demoGuide').textContent = business.guide;
   byId('walkthrough').style.setProperty('--tint', business.tint);
   for (const example of examples) {
     byId(example.art).style.display = example === business ? '' : 'none';
@@ -95,43 +140,62 @@ function showBusiness(index) {
 }
 
 function showItems(focus = true) {
+  byId('demoGuide').textContent = business.guide;
   screen(business.title, focus);
   const list = el('div', '');
   list.className = 'sample-list';
   for (const option of business.items) {
-    const row = button(option[0], 'sample-row', () => {
+    const row = button('', 'sample-row', () => {
+      appointmentDay = business.unit ? null : tomorrowInKolkata();
       item = option;
       choice = business.choices[0];
       showOptions();
     });
-    row.append(el('span', rupees(option[1]) + (business.unit ? ' each' : '')));
+    const label = el('span', option.name);
+    label.append(el('small', itemInfo(option)));
+    row.append(label, el('span', rupees(option.price) + (business.unit ? ' each' : '')));
     list.append(row);
   }
   panel.append(list);
 }
 
 function showOptions() {
-  screen(item[0]);
+  byId('demoGuide').textContent = business.guide;
+  screen(item.name);
   const edit = button('Change', 'sample-edit', () => showItems());
   edit.setAttribute('aria-label', 'Change ' + business.item.toLowerCase());
-  const prompt = business.unit ? 'How many boxes?' : 'Pick a time for ' + business.when;
+  const description = el('p', item.detail);
+  description.className = 'sample-detail';
+  const prompt = business.unit ? 'How many boxes?' : 'Pick a time · ' + appointmentDay;
+  const estimate = el('output', '');
+  estimate.className = 'sample-estimate';
+  estimate.setAttribute('aria-live', 'polite');
+  function updateEstimate() {
+    const summary = business.unit ? choice + ' × ' + rupees(item.price) : timeRange();
+    estimate.replaceChildren(el('span', summary), el('strong', amount()));
+  }
+  updateEstimate();
   const options = el('div', '');
   options.className = 'sample-options';
   options.setAttribute('role', 'group');
   options.setAttribute('aria-label', prompt);
   for (const value of business.choices) {
-    const chip = button(value, '', () => {
+    const chip = button(business.unit ? String(value) : clock(value * 60), '', () => {
       choice = value;
+      updateEstimate();
       for (const other of options.children) other.setAttribute('aria-pressed', String(other === chip));
     });
     chip.setAttribute('aria-pressed', String(value === choice));
     options.append(chip);
   }
-  panel.append(edit, el('p', prompt), options, button(business.request, 'btn black', () => showRequest(false)));
+  const label = el('p', prompt);
+  label.className = 'sample-prompt';
+  panel.append(edit, description, label, options, estimate,
+    button(business.request, 'btn black', () => showRequest(false)));
 }
 
 function showRequest(complete) {
-  const total = rupees(item[1] * (business.unit ? Number(choice) : 1));
+  byId('demoGuide').textContent = complete ? business.resultGuide : business.ownerGuide;
   screen(complete ? business.done : business.incoming);
   panel.classList.toggle('sample-done', complete);
   const details = el('dl', '');
@@ -139,17 +203,23 @@ function showRequest(complete) {
     details.append(el('dt', label), el('dd', value));
   }
   if (!complete) line('Customer', 'Riya Sen · 98••• ••410');
-  line(business.item, item[0]);
+  line(business.item, item.name);
+  if (complete) line('Location', business.area + ', Kolkata');
   if (business.unit) {
-    line('Quantity', choice + ' × ' + rupees(item[1]));
-    line('Quote total', total);
+    line('Dimensions', item.size);
+    line('Quantity', choice + ' × ' + rupees(item.price));
+    line('Ready in', pickupTime());
+    line('Quote total', amount());
   } else {
-    line('Time', 'Tomorrow, ' + choice);
-    line('Price', total);
+    line('Date', appointmentDay);
+    line('Time', timeRange());
+    line('Price', amount());
   }
   panel.append(details);
   if (complete) {
-    panel.append(el('p', business.next), button('Try again', 'btn line', () => showItems()));
+    const next = el('p', business.next);
+    next.className = 'sample-next';
+    panel.append(next, button('Try again', 'btn line', () => showItems()));
   } else {
     panel.append(button('Edit', 'sample-edit', showOptions),
       button(business.action, 'btn black', () => showRequest(true)));
