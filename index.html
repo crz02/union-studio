@@ -8,6 +8,16 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#fcfbf7">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
+<script>
+  // Set this before layout so a homepage reload can't restore a previous scroll offset.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.addEventListener('pageshow', event => {
+    // A cached page can return with its old viewport already in place.
+    if (event.persisted && !location.hash) {
+      window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+    }
+  });
+</script>
 <link rel="stylesheet" href="style.css?v=2">
 <script defer src="studio.js?v=2"></script><script defer src="main.js?v=3"></script>
 </head>
