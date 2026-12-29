@@ -68,11 +68,12 @@ byId('back').onclick=()=>{preview(false); byId('questions').querySelector('selec
 // Each link also works without the dialog. Only the chosen package goes in the URL.
 const modal = byId('planner');
 const requestFrame = modal.querySelector('iframe');
+// Use Google's full page on narrow screens to avoid a second scroll area above the keyboard.
+const compact = window.matchMedia('(max-width: 580px)');
 if (typeof modal.showModal === 'function') {
   document.querySelectorAll('[data-plan]').forEach(link => {
-    link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (compact.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       const url = new URL(link.href);
       byId('openForm').href = url.href;

@@ -11,7 +11,7 @@ Static portfolio for a Kolkata web design studio. The site runs without a build 
 
 ## Enquiries
 
-The project links in index.html open the public Google Form. Each pricing link preselects a package. The form loads only when requested, with a direct link for browsers that block embeds. Google Forms validates the contact field and confirms submission. The interactive example stays local.
+The project links in index.html open the public Google Form. Each pricing link preselects a package. The form opens directly on narrow screens and in an on-demand dialog on larger screens. The dialog includes a direct link for browsers that block embeds. Google Forms validates the contact field and confirms submission. The interactive example stays local.
 
 Manage enquiries from the Responses tab in Google Forms. Keep the response sheet restricted and the results summary off. Only the public responder URL belongs in this repository. Never commit responses, editor links or credentials.
 
