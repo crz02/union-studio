@@ -18,8 +18,8 @@
     }
   });
 </script>
-<link rel="stylesheet" href="style.css?v=2">
-<script defer src="studio.js?v=2"></script><script defer src="main.js?v=3"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="studio.js?v=2"></script><script defer src="main.js?v=4"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,7 +36,7 @@
 <div class="intro"><div class="kicker location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Web design studio in Kolkata</div>
 <h1 id="title">Websites that<br>bring customers<br><em>closer.</em></h1>
 <p>We build fast, mobile-friendly websites that turn local searches into calls, bookings and WhatsApp enquiries.</p>
-<div class="cta"><a class="btn orange" data-plan href="https://docs.google.com/forms/d/e/1FAIpQLSdMx5KpSkxHKwb87jZvTH5ZItCI-vmBalUB5rjAsDHaLiCTwA/viewform?entry.819618925=Help+me+choose">Plan my website</a><a class="watch" href="#walkthrough"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5"/><path d="M11 8.8v8.4l6.5-4.2Z" fill="currentColor" stroke="none"/></svg>See how it works</a></div></div>
+<div class="cta"><a class="btn orange" data-plan href="https://docs.google.com/forms/d/e/1FAIpQLSdMx5KpSkxHKwb87jZvTH5ZItCI-vmBalUB5rjAsDHaLiCTwA/viewform?entry.819618925=Help+me+choose">Plan my website</a><a class="watch" href="#walkthrough"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5"/><path d="M11 8.8v8.4l6.5-4.2Z" fill="currentColor" stroke="none"/></svg>Try a demo</a></div></div>
 <div class="art"><img src="kolkata.webp" width="1419" height="1108" fetchpriority="high" alt="An orange Kolkata tram passing Howrah Bridge and shuttered balconies in the afternoon sun"></div>
 </section>
 <section id="services" aria-label="Our services"><div class="wrap services">
@@ -48,15 +48,55 @@
 <div><h2>Website care</h2><p>Keep prices, photos and offers current, with regular checks and backups.</p></div></article>
 </div></section>
 <section class="wrap block" id="work" hidden><div class="kicker">Portfolio</div><h2 class="heading">Selected work</h2><div id="projects"></div></section>
-<section class="wrap block walk" id="walkthrough">
-<div><div class="kicker">Interactive example</div><h2 class="heading">From a visit to <br>an <em>enquiry.</em></h2>
-<p>Pick a business and try the customer’s side. See the message your team would receive, ready for a reply.</p>
-<div id="types" role="group" aria-label="Business type"><button aria-pressed="true">Garage</button><button aria-pressed="false">Coaching centre</button><button aria-pressed="false">Supplier</button></div>
-</div>
-<div class="try"><div class="trybar"><span></span><span></span><span></span><small>Sample website</small></div><div class="trybody">
-<form id="demo"><h3 id="demoTitle"></h3><div id="questions"></div><button class="btn black" type="submit">Preview enquiry</button></form>
-<div id="received" hidden aria-live="polite"><h3>What your team sees</h3><p id="example"></p><button class="btn black" id="back">Edit example</button></div>
-<small>Illustration only. No message is sent.</small></div></div>
+<section class="wrap block walk" id="walkthrough" aria-labelledby="demoHeading" hidden>
+  <div class="demo-intro">
+    <div class="kicker">Interactive demo</div>
+    <h2 class="heading" id="demoHeading">Try it <em>yourself.</em></h2>
+    <p id="demoGuide"></p>
+    <div id="types" role="group" aria-label="Choose a sample business">
+      <button aria-pressed="true">Garage</button>
+      <button aria-pressed="false">Coaching centre</button>
+      <button aria-pressed="false">Supplier</button>
+    </div>
+  </div>
+  <div class="sample">
+    <div class="shop">
+      <div><strong id="shopName"></strong><span id="shopArea"></span></div>
+      <svg viewBox="0 0 180 100" class="shop-art" aria-hidden="true">
+        <g id="car">
+          <path d="M5 84h170M29 91h26m9 0h66M15 61h12m-17 6h10M132 26h13m-6-7v14m15-1v7m-4-3h8"/>
+          <path fill="#ffb72e" d="M21 74v-11q0-9 7-10l12-2 18-23q3-4 11-4h30q8 0 14 7l18 19 22 6q9 2 9 12v7l-8 2H31Z"/>
+          <path fill="#fffaf1" d="m49 50 15-19h15v19Zm37-19h14q5 0 9 5l13 14H86Z"/>
+          <path d="M82 51v23m-22-4V54m53 16V54M68 57h6m18 0h6M23 61h10m113 0h12"/>
+          <path fill="#fffaf1" d="M148 58h10l3 8h-12ZM16 70h16v6H16Zm133 0h17v6h-17Z"/>
+          <g fill="#1a1a16"><circle cx="46" cy="72" r="12"/><circle cx="132" cy="72" r="12"/></g>
+          <g fill="#fff"><circle cx="46" cy="72" r="5"/><circle cx="132" cy="72" r="5"/></g>
+          <path d="M31 65h-6m92 0h-3M69 23l2-6h20l2 6"/>
+        </g>
+        <g id="books">
+          <path d="M10 86h160m-122 6h62M20 36h16m-8-8v16m113-27h10m-5-5v10"/>
+          <path fill="#648dbf" d="M139 65H42a10 10 0 0 0 0 20h97Z"/>
+          <path fill="#fff" d="M139 69H43a6 6 0 0 0 0 12h96Q135 75 139 69Z"/>
+          <path fill="#ffb72e" d="M49 45h94a10 10 0 0 1 0 20H49Z"/>
+          <path fill="#fff" d="M49 49h91a6 6 0 0 1 0 12H49q4-6 0-12Z"/>
+          <g transform="rotate(-9 124 44)">
+            <path fill="#ff7045" d="M124 23H39a10 10 0 0 0 0 20h85Z"/>
+            <path fill="#fff" d="M124 27H40a6 6 0 0 0 0 12h84q-4-6 0-12Z"/>
+            <path fill="#ffb72e" d="M52 33h12v18l-6-5-6 5Z"/>
+          </g>
+          <path d="M60 55h27m28 0h14M55 75h61"/>
+        </g>
+        <g id="boxes">
+          <path d="M7 87h166m-135 6h56M21 31h13m-6-7v14m104-15h15m-7-8v16"/>
+          <path fill="#e6a056" d="M31 48h66v39H31zM97 48h50v39H97zM58 10h59v38H58z"/>
+          <path fill="#fff3d6" d="M57 48h13v15H57zM116 48h12v15h-12zM81 10h13v14H81zM38 68h23v12H38z"/>
+          <path d="M43 72h12m-12 4h5m59 4V68l-4 4m4-4 4 4m9 8V68l-4 4m4-4 4 4M66 40h14m-14-5h7"/>
+        </g>
+      </svg>
+    </div>
+    <div id="demoPanel"></div>
+    <div class="demo-note">Demo only · No real bookings or messages</div>
+  </div>
 </section>
 <section class="process" id="process"><div class="wrap block"><div class="kicker">How it works</div><h2 class="heading">Your website, step by step.</h2>
 <div class="steps"><article><h3>Tell us your goal</h3><p>Show us how people reach you today. We’ll agree on the pages, features, fee and timeline before work starts.</p></article>
