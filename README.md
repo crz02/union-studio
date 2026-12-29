@@ -11,8 +11,10 @@ Static portfolio for a Kolkata web design studio. The site runs without a build 
 
 ## Enquiries
 
-Set whatsapp in studio.js to the business number including country code, digits only, or set email to a public business address. WhatsApp takes priority. Until configured, the visitor can copy a brief or choose a WhatsApp recipient manually. There is no server-side form storage or automated delivery. Do not place secrets in public files.
+The project links in index.html open the public Google Form. Each pricing link preselects a package. The form loads only when requested, with a direct link for browsers that block embeds. Google Forms validates the contact field and confirms submission. The interactive example stays local.
+
+Manage enquiries from the Responses tab in Google Forms. Keep the response sheet restricted and the results summary off. Only the public responder URL belongs in this repository. Never commit responses, editor links or credentials.
 
 ## Editing
 
-Update the copy, fees and related FAQ together in index.html. Update package names in the planner and the data-plan button values together. Sample enquiry choices live in main.js. The tram is an AI-generated editorial illustration created for the site.
+Update the copy, fees and related FAQ together in index.html. If you rename a package, update its Google Forms choice and corresponding prefilled link in index.html. Sample enquiry choices live in main.js. The tram is an AI-generated editorial illustration created for the site.

@@ -65,39 +65,22 @@ byId('demo').onsubmit=e=>{
 };
 byId('back').onclick=()=>{preview(false); byId('questions').querySelector('select').focus({preventScroll:true})};
 
-const modal=byId('planner'), form=byId('brief'), send=byId('send');
-function mode(result) {
-  form.hidden=result;byId('result').hidden=!result;
-  byId('planTitle').textContent=result?'Your project brief':'Plan your website';
-  byId('status').textContent='';
-  modal.scrollTop=0;
+// Each link also works without the dialog. Only the chosen package goes in the URL.
+const modal = byId('planner');
+const requestFrame = modal.querySelector('iframe');
+if (typeof modal.showModal === 'function') {
+  document.querySelectorAll('[data-plan]').forEach(link => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const url = new URL(link.href);
+      byId('openForm').href = url.href;
+      url.searchParams.set('embedded', 'true');
+      requestFrame.src = url.href;
+      modal.showModal();
+    });
+  });
+  byId('close').onclick = () => modal.close();
+  modal.addEventListener('close', () => requestFrame.removeAttribute('src'));
 }
-document.querySelectorAll('[data-plan]').forEach(button=>button.onclick=()=>{
-  if(button.dataset.plan)form.elements.namedItem('package').value=button.dataset.plan;
-  mode(false);modal.showModal();byId('planTitle').focus();
-});
-byId('close').onclick=()=>modal.close();
-modal.onclick=e=>{if(e.target===modal)modal.close()};
-byId('edit').onclick=()=>{mode(false);form.querySelector('input').focus()};
-form.onsubmit=e=>{
-  e.preventDefault();
-  const data=Object.fromEntries(new FormData(form));
-  const brief=['Hello Union Studio, I’d like to discuss a website.', '', 'Business: '+data.business.trim(),data.area.trim()?'Area: '+data.area.trim():null,'Goal: '+data.goal,'Package: '+data.package,data.notes.trim()||null].filter(v=>v!==null).join('\n');
-  byId('draft').textContent=brief;
-  const phone=(config.whatsapp||'').replace(/\D/g,'');
-  if(!phone && config.email) {
-    send.textContent='Open email';send.href='mailto:'+config.email+'?subject=Website%20enquiry&body='+encodeURIComponent(brief);
-  } else {
-    send.textContent=phone?'Open WhatsApp':'Share on WhatsApp';
-    send.href='https://wa.me/'+phone+'?text='+encodeURIComponent(brief);
-  }
-  mode(true);byId('planTitle').focus();
-};
-byId('copy').onclick=async()=>{
-  try {await navigator.clipboard.writeText(byId('draft').textContent);byId('status').textContent='Brief copied.'}
-  catch {
-    const range=document.createRange();range.selectNodeContents(byId('draft'));
-    const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
-    byId('status').textContent='Brief selected. Use Copy on your device.';
-  }
-};
