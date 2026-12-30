@@ -40,3 +40,13 @@ The second concept in `banyan-classes/` is a fictional coaching centre in New To
 The browser keeps one demo request per course. The centre owner view is a local simulation. Changing the requested date requires a fresh confirmation. No student contact information is collected. WhatsApp opens a draft for a recipient the visitor chooses. Use a private registration service, verified staff accounts and real class capacity for a live client.
 
 Run `node checks/classes.test.cjs` and `node checks/garage.test.cjs` before publishing.
+
+## Fold & Pack
+
+The third concept at `fold-and-pack/` is a fictional packaging supplier in Topsia. Its workshop photo is AI-generated. The catalogue and portfolio use the same per-size discounts and combined pickup thresholds in prices.js. Sample prices in index.html and main.js should match. The map only shows the neighbourhood.
+
+Select 100, 250 or 500 per size. Discounts of 5% for 250 and 10% for 500 apply to that size only. Free pickup takes 2–3 working days for fewer than 500 total boxes and 4–5 working days otherwise. Delivery is separate. All prices are examples.
+
+Requests and supplier replies stay in the browser. The supplier preview issues a sample quotation valid for seven days. Visitors can print it or choose a WhatsApp recipient. The demo never places orders or posts to the agency form. For a real deployment, confirm rates and terms with the supplier and use verified contact details, staff authentication and server-side quote records.
+
+Run `node checks/boxes.test.cjs`, `node checks/classes.test.cjs` and `node checks/garage.test.cjs` before deployment.

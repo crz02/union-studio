@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fold &amp; Pack | Packing boxes in Topsia, Kolkata | Union Studio demo</title>
+  <meta name="description" content="Compare corrugated box sizes, check wholesale prices and try a sample quotation in English or Bengali. A fictional Kolkata supplier by Union Studio.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="box.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="boxes.css">
+  <script defer src="prices.js"></script>
+  <script defer src="quotes.js"></script>
+</head>
+<body id="home">
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home"><img src="box.svg" width="38" height="38" alt="">Fold &amp; Pack</a>
+    <span class="demo" data-bn="ডেমো">Demo</span>
+    <nav aria-label="Main">
+      <a href="#catalogue" data-bn="বাক্সের দাম">Box prices</a>
+      <a href="#quotes" data-bn="আমার কোটেশন">My quotes</a>
+      <a href="#pickup" data-bn="পিকআপ">Pickup</a>
+    </nav>
+    <button id="language" type="button" lang="bn">বাংলা</button>
+  </div>
+</header>
+<main>
+  <div class="intro">
+    <div class="wrap">
+      <div>
+        <h1 data-bn="কলকাতার তপসিয়ায় পাইকারি প্যাকিং বাক্স">Wholesale packing boxes in Topsia, Kolkata</h1>
+        <p data-bn="দোকান ও অনলাইন ব্যবসার জন্য ৩ ও ৫ প্লাই কার্টন।">3-ply and 5-ply cartons for shops and online sellers.</p>
+        <p data-bn="প্রতি মাপে ন্যূনতম ১০০টি বাক্স। তপসিয়া থেকে পিকআপ ফ্রি।">Minimum 100 per size. Free pickup in Topsia.</p>
+        <div class="actions">
+          <a class="primary" href="#catalogue" data-bn="দাম দেখুন">Check prices</a>
+          <a href="#pickup" data-bn="পিকআপের সময় ও ঠিকানা">Pickup hours &amp; location</a>
+        </div>
+      </div>
+      <img src="cartons.webp" width="500" height="215" alt="" fetchpriority="high">
+    </div>
+  </div>
+  <div class="wrap">
+    <noscript>Turn on JavaScript to calculate a quote. Base prices are listed below.</noscript>
+    <form id="catalogue" autocomplete="off">
+      <section aria-labelledby="choose">
+        <h2 id="choose" data-bn="বাক্সের মাপ ও দাম">Box sizes &amp; prices</h2>
+        <p data-bn="একই মাপের ২৫০টি বাক্সে ৫% ছাড়, ৫০০টিতে ১০% ছাড়।">Save 5% on 250 boxes or 10% on 500 of the same size.</p>
+        <div class="product">
+          <div><label for="small" data-bn="ছোট বাক্স">Small box</label><b>₹8</b> <span data-bn="প্রতি পিস">each</span>
+            <p>20 × 15 × 10 cm · <span data-bn="৩ প্লাই">3-ply</span></p>
+            <small data-bn="গয়না, সাবান ও ছোট উপহার">Jewellery, soaps and small gifts</small></div>
+          <select id="small" data-price="8" data-size="20 × 15 × 10 cm">
+            <option value="0">0</option><option>100</option><option>250</option><option>500</option>
+          </select>
+        </div>
+        <div class="product">
+          <div><label for="medium" data-bn="মাঝারি বাক্স">Medium box</label><b>₹12</b> <span data-bn="প্রতি পিস">each</span>
+            <p>30 × 25 × 15 cm · <span data-bn="৩ প্লাই">3-ply</span></p>
+            <small data-bn="জামাকাপড়, বই ও গিফট সেট">Folded clothes, books and gift sets</small></div>
+          <select id="medium" data-price="12" data-size="30 × 25 × 15 cm">
+            <option value="0">0</option><option>100</option><option>250</option><option>500</option>
+          </select>
+        </div>
+        <div class="product">
+          <div><label for="large" data-bn="বড় বাক্স">Large box</label><b>₹18</b> <span data-bn="প্রতি পিস">each</span>
+            <p>40 × 30 × 20 cm · <span data-bn="৫ প্লাই">5-ply</span></p>
+            <small data-bn="বড় পার্সেল ও একসঙ্গে কয়েকটি পণ্য">Large parcels and bundled items</small></div>
+          <select id="large" data-price="18" data-size="40 × 30 × 20 cm">
+            <option value="0">0</option><option>100</option><option>250</option><option>500</option>
+          </select>
+        </div>
+        <p class="note" data-bn="মাপের ক্রম দৈর্ঘ্য × প্রস্থ × উচ্চতা। যে মাপটি লাগবে না সেটি ০ রাখুন।">Sizes show length × width × height. Set unused sizes to 0.</p>
+      </section>
+      <section id="estimate" aria-labelledby="summary">
+        <h2 id="summary" data-bn="আনুমানিক খরচ">Your estimate</h2>
+        <div id="items" aria-live="polite"></div>
+        <p class="note" data-bn="তপসিয়া থেকে পিকআপ ফ্রি। ডেলিভারির খরচ আলাদা।">Free pickup in Topsia. Delivery costs extra.</p>
+        <button type="submit" id="request" class="primary" disabled data-bn="কোটেশন চান">Request a quote</button>
+        <p class="note" data-bn="ডেমো মাত্র। কোনও আসল অর্ডার হবে না।">Demo only. No order is placed.</p>
+      </section>
+    </form>
+    <section id="quotes" tabindex="-1" aria-labelledby="quotesTitle">
+      <h2 id="quotesTitle" data-bn="আমার কোটেশন">My quotes</h2>
+      <p id="notice" role="status"></p>
+      <div id="list"></div>
+    </section>
+    <section id="pickup">
+      <h2 data-bn="পিকআপের সময় ও ঠিকানা">Pickup hours &amp; location</h2>
+      <div class="info">
+        <div><strong data-bn="তপসিয়া, কলকাতা">Topsia, Kolkata</strong>
+          <p data-bn="সোম থেকে শনি, সকাল ১০টা–সন্ধ্যা ৬টা। রবিবার বন্ধ।">Mon–Sat, 10 am to 6 pm. Closed on Sundays.</p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Topsia+Kolkata+India" target="_blank" rel="noopener" data-bn="গুগল ম্যাপে তপসিয়া দেখুন">View Topsia on Google Maps</a>
+        </div>
+        <div><strong data-bn="কত দিনে পাবেন?">When can I collect?</strong>
+          <p data-bn="অর্ডার নিশ্চিত হলে মোট ৫০০টির কম বাক্সে ২–৩ কর্মদিবস এবং ৫০০টি বা তার বেশি বাক্সে ৪–৫ কর্মদিবস লাগবে।">After order confirmation, allow 2–3 working days for fewer than 500 boxes or 4–5 working days for 500 or more.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span data-bn="Fold &amp; Pack একটি কাল্পনিক ব্যবসা। সব দাম উদাহরণ মাত্র।">Fold &amp; Pack is a fictional supplier. Prices are examples.</span>
+  <a href="../#work" data-bn="Union Studio-তে ফিরুন">Back to Union Studio</a>
+</div></footer>
+</body>
+</html>

@@ -20,6 +20,14 @@ window.studio = {
       image: "banyan-classes/classroom.webp",
       url: "./banyan-classes/"
     },
+    {
+      title: "Fold & Pack",
+      type: "Concept",
+      sector: "Packaging supplier · Topsia",
+      description: "Mix box sizes, compare bulk prices and request a quote. Try issuing it as the supplier, then print or share it.",
+      image: "fold-and-pack/cartons.webp",
+      url: "./fold-and-pack/"
+    },
     // {
     //   title: "Project name",
     //   type: "Concept",

@@ -78,7 +78,7 @@ const examples = [
   },
   {
     name: 'Fold & Pack', area: 'Topsia', art: 'boxes', tint: '#e0efdf',
-    guide: 'Choose a box size and quantity. See the price update, then send the quote as the supplier.',
+    guide: 'Choose a box size and quantity. Save 5% on 250 or 10% on 500, then try sending the quote as the supplier.',
     ownerGuide: 'You’re the supplier. Check the order size, total and pickup time before sending your quote.',
     resultGuide: 'The buyer gets an itemised quote and a pickup estimate before committing to an order.',
     title: 'Choose a box size', item: 'Product',
@@ -94,7 +94,7 @@ const examples = [
 ];
 const tabs = [...byId('types').querySelectorAll('button')];
 const panel = byId('demoPanel');
-const rupees = price => price ? '₹' + price.toLocaleString('en-IN') : 'Free';
+const rupees = price => price ? '₹' + price.toLocaleString('en-IN', {minimumFractionDigits: Number.isInteger(price) ? 0 : 2}) : 'Free';
 let business, item, choice, appointmentDay;
 
 function tomorrowInKolkata() {
@@ -114,7 +114,7 @@ function timeRange() {
 }
 
 function pickupTime() {
-  return (choice === 500 ? '4–5' : '2–3') + ' working days';
+  return boxLeadTime(choice) + ' working days';
 }
 
 function itemInfo(product) {
@@ -122,7 +122,7 @@ function itemInfo(product) {
 }
 
 function amount() {
-  return rupees(item.price * (business.unit ? choice : 1));
+  return rupees(business.unit ? choice * boxRate(item.price, choice) : item.price);
 }
 
 function button(text, style, handle) {
@@ -184,7 +184,7 @@ function showOptions() {
   estimate.className = 'sample-estimate';
   estimate.setAttribute('aria-live', 'polite');
   function updateEstimate() {
-    const summary = business.unit ? choice + ' × ' + rupees(item.price) : timeRange();
+    const summary = business.unit ? choice + ' × ' + rupees(boxRate(item.price, choice)) : timeRange();
     estimate.replaceChildren(el('span', summary), el('strong', amount()));
   }
   updateEstimate();
@@ -220,7 +220,7 @@ function showRequest(complete) {
   if (complete) line('Location', business.area + ', Kolkata');
   if (business.unit) {
     line('Dimensions', item.size);
-    line('Quantity', choice + ' × ' + rupees(item.price));
+    line('Quantity', choice + ' × ' + rupees(boxRate(item.price, choice)));
     line('Ready in', pickupTime());
     line('Quote total', amount());
   } else {
