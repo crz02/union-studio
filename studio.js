@@ -8,8 +8,8 @@ window.studio = {
       title: "Parkside Auto",
       type: "Concept",
       sector: "Car service · Salt Lake",
-      description: "See how a neighbourhood garage could take bookings online. Combine services, compare the cost and pick a slot that fits the work.",
-      image: "parkside-auto/garage.webp",
+      description: "Check prices in English or Bengali, request a service and try confirming the booking as the garage owner.",
+      image: "parkside-auto/workshop.webp",
       url: "./parkside-auto/"
     },
     // {

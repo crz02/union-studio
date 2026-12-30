@@ -19,8 +19,16 @@ Manage enquiries from the Responses tab in Google Forms. Keep the response sheet
 
 Update the copy, fees and related FAQ together in index.html. If you rename a package, update its Google Forms choice and corresponding prefilled link in index.html. Sample enquiry choices live in main.js. The tram is an AI-generated editorial illustration created for the site.
 
+## Before building each local business demo
+
+Review [Metro Pharma](https://metropharmakolkata.com/) and [New Town Health Care](https://www.newtownhealthcare.com/#home) first. Use their straightforward business navigation, service information, visible contact options and practical forms as references. Use original content and images. Keep text easy to read and actions clear on a phone. Show the service, price, location and hours early. Avoid elaborate graphics, slogans and multi-step popups when one form will do.
+
+Test the whole customer request and business response. Use verified contact details only. Mark demos clearly and keep their data separate from real enquiries.
+
 ## Parkside Auto
 
-The first self-initiated website is in `parkside-auto/`. Its booking flow uses illustrative services, prices and opening hours. It calculates estimates locally and sends no customer data. The garage, service availability and illustration are fictional. The garage artwork was generated for this project.
+The garage in `parkside-auto/` is fictional. The workshop photo is AI-generated. English and Bengali service names, prices, times and descriptions live in index.html. Keep the agency walkthrough in main.js consistent when changing rates. Run `node checks/garage.test.cjs` before publishing.
 
-Keep the service menu, booking model and Union Studio walkthrough consistent when changing rates. Run `node checks/garage.test.cjs` to verify the combinations and dates before publishing.
+The demo uses the next five working days in Kolkata and one workshop bay. Pending and confirmed requests occupy time locally. Removing a booking frees that time. The owner preview only simulates confirmation in this browser. WhatsApp sharing lets visitors choose their own recipient. The map shows the neighbourhood. There is no shop address or phone number.
+
+Before using this for a client, verify the map pin, hours, prices and phone number. Replace the local demo with a private request destination and authenticated staff access. Use server-side availability checks for real reservations.

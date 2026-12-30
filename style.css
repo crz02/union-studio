@@ -122,3 +122,4 @@ body:has(dialog[open]){overflow:hidden}
   #types button{font-size:.81rem;padding-inline:5px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+#projects img[src="parkside-auto/workshop.webp"]{padding:0;object-fit:cover;mix-blend-mode:normal}
