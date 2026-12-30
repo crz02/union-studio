@@ -1,0 +1,46 @@
+ROLL ADDA  |  Gariahat, Kolkata
+WhatsApp Business demo by Union Studio
+Fictional menu and prices. Pickup only. No live orders.
+
+Attach roll-adda-menu.jpg in the chat. Copy the relevant reply below.
+Replace the times, prices and pickup details with the stall’s confirmed information before using it with customers.
+
+MENU
+01  Egg roll / এগ রোল                      ₹40
+02  Double egg roll / ডাবল এগ রোল          ₹55
+03  Paneer roll / পনির রোল                 ₹65
+04  Chicken roll / চিকেন রোল               ₹75
+05  Egg chicken roll / এগ চিকেন রোল         ₹90
+
+CUSTOMER EXAMPLE
+02 × 2, 04 × 1. Pickup at 7 pm. Can you confirm?
+০২ দুটো, ০৪ একটা। সন্ধ্যা ৭টায় নিতে পারব?
+
+OWNER REPLIES
+
+/menu
+Hi! We take pickup orders here on WhatsApp, Tuesday to Sunday, 5–10 pm. Please send the item codes, quantities and pickup time from the menu. We’ll confirm the total and time before cooking.
+নমস্কার! মঙ্গল থেকে রবিবার বিকেল ৫টা থেকে রাত ১০টা পর্যন্ত পিকআপের অর্ডার নেব। মেনু থেকে কোড, সংখ্যা ও কখন নেবেন লিখে পাঠান। রান্না শুরুর আগে দাম ও সময় জানাব।
+
+/confirm
+2 double egg rolls (₹110) and 1 chicken roll (₹75). Total ₹185. We can have them ready at 7 pm. Reply YES to confirm. Pay at pickup.
+২টো ডাবল এগ রোল (₹১১০) আর ১টা চিকেন রোল (₹৭৫)। মোট ₹১৮৫। সন্ধ্যা ৭টায় দিতে পারব। অর্ডার পাকা করতে হ্যাঁ লিখুন। নেওয়ার সময় দাম দেবেন।
+
+/accepted
+Thanks, your order is confirmed for 7 pm. Please show this chat at the stall.
+ধন্যবাদ, সন্ধ্যা ৭টার অর্ডার নিশ্চিত হল। স্টলে এসে এই চ্যাটটি দেখাবেন।
+
+/ready
+Your rolls are ready. Please collect them at the stall and pay ₹185.
+আপনার রোল তৈরি। স্টল থেকে নিয়ে ₹১৮৫ দেবেন।
+
+/soldout
+Sorry, chicken rolls are sold out. Would you like a paneer roll instead, or just the two double egg rolls? We’ll wait for your reply.
+আজ চিকেন রোল শেষ। বদলে পনির রোল নেবেন, নাকি শুধু দুটো ডাবল এগ রোল? আপনার উত্তরের জন্য অপেক্ষা করছি।
+
+/closed
+We’re closed now. Pickup hours are 5–10 pm, Tuesday to Sunday. Please wait for our reply before coming over.
+এখন স্টল বন্ধ। মঙ্গল থেকে রবিবার বিকেল ৫টা থেকে রাত ১০টা পর্যন্ত খোলা। আসার আগে আমাদের উত্তরের জন্য অপেক্ষা করুন।
+
+For the stall owner
+Check quantities and prices for each order. Update the example before sending. Confirm the pickup point in the chat. Mark the order as waiting, confirmed, ready or collected. Never treat a draft as an order.

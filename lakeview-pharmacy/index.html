@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lakeview Pharmacy | Salt Lake, Kolkata | Union Studio demo</title>
+  <meta name="description" content="Try a sample stock check and pickup request for everyday pharmacy supplies. A fictional business by Union Studio.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="health.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/local.css">
+  <script defer src="../shared/local.js"></script>
+  <script defer src="stock.js"></script>
+</head>
+<body id="home" class="pharmacy" data-store="lakeview.v1">
+<header><div class="wrap bar">
+  <a class="brand" href="#home"><img src="health.svg" alt="" width="38" height="38">Lakeview Pharmacy</a>
+  <span class="demo" data-bn="ডেমো">Demo</span>
+  <nav aria-label="Main"><a href="#browse" data-bn="স্টক দেখুন">Check stock</a><a href="#history" data-bn="আমার অনুরোধ">My requests</a><a href="#location" data-bn="দোকানের সময়">Store hours</a></nav>
+  <button id="language" type="button" lang="bn">বাংলা</button>
+</div></header>
+<main>
+  <div class="intro"><div class="wrap">
+    <div>
+      <h1  data-bn="সল্ট লেক, কলকাতার স্থানীয় ফার্মেসি">Neighbourhood pharmacy in Salt Lake, Kolkata</h1>
+      <p  data-bn="আসার আগে স্টক দেখুন ও পিকআপের অনুরোধ করুন।">Check availability and request a pickup before you visit.</p>
+      <p  data-bn="প্রতিদিন সকাল ৮টা থেকে রাত ১০টা পর্যন্ত খোলা।">Open daily from 8 am to 10 pm.</p>
+      <div class="actions">
+        <a class="primary" href="#browse" data-bn="স্টক দেখুন">Check availability</a>
+        <a href="#location" data-bn="পিকআপের তথ্য">Pickup information</a>
+      </div>
+    </div>
+    <img src="counter.webp" width="500" height="204" alt="">
+  </div></div>
+  <div class="wrap">
+    <noscript>Enable JavaScript to try this demo.</noscript>
+    <form class="columns" id="browse" autocomplete="off">
+      <section>
+        <h2 data-bn="দৈনন্দিন সামগ্রী">Everyday supplies</h2>
+        <p data-bn="প্রয়োজনীয় সংখ্যা বেছে নিন। দাম ও স্টক উদাহরণ মাত্র।">Choose quantities. All stock and prices are examples.</p>
+        <div class="products" id="products"></div>
+      </section>
+      <section id="basket">
+        <h2 data-bn="পিকআপের অনুরোধ">Request a pickup</h2>
+        <div id="bill" aria-live="polite"></div>
+        <label><span data-bn="পিকআপের সময়">Pickup time</span><select id="slot" required></select></label>
+        <button class="primary" id="request" disabled data-bn="কাউন্টারে অনুরোধ করুন">Request items</button>
+        <small data-bn="এটি ডেমো। কোনও কেনাকাটা বা পেমেন্ট হবে না।">Demo only. No purchase or payment is made.</small>
+        <p role="alert" id="warning"></p>
+      </section>
+    </form>
+    <section id="history" tabindex="-1">
+      <h2  data-bn="আমার পিকআপের অনুরোধ">My pickup requests</h2>
+      <p id="status" role="status"></p>
+      <div id="list"></div>
+    </section>
+    <section id="location">
+      <h2  data-bn="দোকানের সময় ও পিকআপ">Store hours &amp; pickup</h2>
+      <div class="info">
+        <div><strong  data-bn="সল্ট লেক, কলকাতা">Salt Lake, Kolkata</strong>
+          <p  data-bn="প্রতিদিন সকাল ৮টা থেকে রাত ১০টা। কাউন্টার থেকে সংগ্রহ করুন।">Daily, 8 am to 10 pm. Pickup at the counter.</p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Salt+Lake+Kolkata+India" target="_blank" rel="noopener" data-bn="গুগল ম্যাপে সল্ট লেক দেখুন">View Salt Lake on Google Maps</a>
+        </div>
+        <div><strong  data-bn="প্রেসক্রিপশন সম্পর্কে">Prescription enquiries</strong><p  data-bn="সরাসরি ফার্মাসিস্টের সঙ্গে কথা বলুন। এই ডেমোতে শুধু দৈনন্দিন সামগ্রী আছে। প্রেসক্রিপশন নেওয়া হয় না।">Speak to a pharmacist in person. This demo only covers everyday supplies and does not accept prescriptions.</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span data-bn="Lakeview Pharmacy একটি কাল্পনিক ব্যবসা।">Lakeview Pharmacy is a fictional business.</span>
+  <a href="../#work" data-bn="Union Studio-তে ফিরুন">Back to Union Studio</a>
+</div></footer>
+</body>
+</html>

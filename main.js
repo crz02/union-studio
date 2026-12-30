@@ -23,7 +23,18 @@ for(const project of config.projects || []) {
   copy.append(el('small', [label, project.sector].filter(Boolean).join(' · ')),
     el('h3', project.title), el('p', project.description));
   const linked = /^(https:\/\/|\.\/)/i.test(project.url || '');
-  if (linked) {
+  if (project.menu && project.draft) {
+    card.className = 'whatsapp-project';
+    const links = el('div', '');
+    const menuLink = el('a', 'View menu ↗');
+    menuLink.href = project.menu;
+    const draftLink = el('a', 'Try WhatsApp ↗');
+    draftLink.href = 'https://wa.me/?text=' + encodeURIComponent(project.draft);
+    draftLink.target = '_blank';
+    draftLink.rel = 'noopener noreferrer';
+    links.append(menuLink, draftLink);
+    copy.append(links);
+  } else if (linked) {
     const link = el('a', 'View website ↗');
     link.href = project.url;
     link.setAttribute('aria-label', 'View ' + project.title + ' website');

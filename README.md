@@ -50,3 +50,18 @@ Select 100, 250 or 500 per size. Discounts of 5% for 250 and 10% for 500 apply t
 Requests and supplier replies stay in the browser. The supplier preview issues a sample quotation valid for seven days. Visitors can print it or choose a WhatsApp recipient. The demo never places orders or posts to the agency form. For a real deployment, confirm rates and terms with the supplier and use verified contact details, staff authentication and server-side quote records.
 
 Run `node checks/boxes.test.cjs`, `node checks/classes.test.cjs` and `node checks/garage.test.cjs` before deployment.
+
+## Eastside Homes and Lakeview Pharmacy
+
+These fictional demos share the language toggle, accessible controls, local request history and responsive styles in shared/. Keep that directory with both demos. Their photographs are AI-generated illustrations. No personal information, health history, prescriptions or payments are needed. All locations are neighbourhoods only.
+
+- Eastside Homes uses six sample listings in eastside-homes/listings.js. The property photos are a three-by-two sheet in listing order. Visitors can filter, shortlist, choose a day and try confirming a visit as the agent. Monday is closed.
+- Lakeview Pharmacy uses sample stock and prices for everyday supplies in lakeview-pharmacy/stock.js. Pickup times use Kolkata time with one hour of notice. Confirmations are a local simulation. The demo never reserves real stock or accepts medication orders.
+
+## Roll Adda — WhatsApp only
+
+The portfolio links to a JPEG menu and a WhatsApp draft with no fixed recipient. There is no stall website. The sample stall, menu, photograph, prices, hours and chat are fictional. The photo is AI-generated.
+
+Send whatsapp/roll-adda-menu.jpg as an attachment in a demonstration chat. The customer can reply with item codes, quantities and pickup time. Use whatsapp/roll-adda-replies.txt for the bilingual greeting, confirmation, ready, sold-out and closed replies. The customer must confirm before the stall accepts an order. Sending, payment at pickup and status changes are manual. No WhatsApp account or automation is connected. Keep the sample prices in the menu, replies and studio.js draft consistent.
+
+Run all four test suites with `for f in checks/*.test.cjs; do node "$f" || exit 1; done`.

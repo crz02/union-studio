@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Eastside Homes | New Town, Kolkata | Union Studio demo</title>
+  <meta name="description" content="Browse example flats for sale and rent in Kolkata and request a sample viewing. A fictional business by Union Studio.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="home.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/local.css">
+  <script defer src="../shared/local.js"></script>
+  <script defer src="listings.js"></script>
+</head>
+<body id="home" class="homes" data-store="eastside.v1">
+<header><div class="wrap bar">
+  <a class="brand" href="#home"><img src="home.svg" alt="" width="38" height="38">Eastside Homes</a>
+  <span class="demo" data-bn="ডেমো">Demo</span>
+  <nav aria-label="Main"><a href="#browse" data-bn="ফ্ল্যাট">Flats</a><a href="#history" data-bn="আমার ভিজিট">My visits</a><a href="#location" data-bn="অফিস">Office</a></nav>
+  <button id="language" type="button" lang="bn">বাংলা</button>
+</div></header>
+<main>
+  <div class="intro"><div class="wrap">
+    <div>
+      <h1  data-bn="কলকাতায় ভাড়া ও বিক্রির জন্য ফ্ল্যাট">Flats for rent and sale in Kolkata</h1>
+      <p  data-bn="নিউ টাউন, সল্ট লেক ও রাজারহাটের ফ্ল্যাট দেখুন।">Compare homes in New Town, Salt Lake and Rajarhat.</p>
+      <p  data-bn="পছন্দের ফ্ল্যাট সেভ করুন ও দেখার সময় বেছে নিন।">Save your favourites and choose a time to visit.</p>
+      <div class="actions">
+        <a class="primary" href="#browse" data-bn="ফ্ল্যাট খুঁজুন">Find a flat</a>
+        <a href="#location" data-bn="অফিসের সময় ও ঠিকানা">Office hours &amp; location</a>
+      </div>
+    </div>
+    <img src="kolkata.webp" width="500" height="204" alt="">
+  </div></div>
+  <div class="wrap">
+    <noscript>Enable JavaScript to try this demo.</noscript>
+    <section id="browse">
+      <h2 data-bn="ফ্ল্যাট খুঁজুন">Find a flat</h2>
+      <p data-bn="সব ছবি, ফ্ল্যাট ও দাম উদাহরণ মাত্র।">Sample listings and prices. Images are illustrative.</p>
+      <div class="filters">
+        <label><span data-bn="ভাড়া বা কেনা">Rent or buy</span>
+          <select id="mode"><option value="all" data-bn="সব ফ্ল্যাট">All flats</option><option value="rent" data-bn="ভাড়া">Rent</option><option value="buy" data-bn="কেনা">Buy</option></select>
+        </label>
+        <label><span data-bn="এলাকা">Locality</span><select id="area"></select></label>
+        <label><span data-bn="বেডরুম">Bedrooms</span>
+          <select id="beds"><option value="all" data-bn="সব মাপ">Any size</option><option value="1">1 BHK</option><option value="2">2 BHK</option><option value="3">3 BHK</option></select>
+        </label>
+        <label class="check"><input type="checkbox" id="only"><span data-bn="শুধু পছন্দের">Saved only</span></label>
+      </div>
+      <div class="between"><p id="count" role="status"></p><button type="button" id="clear" data-bn="সব দেখুন">Reset filters</button></div>
+      <div id="results"></div>
+      <div id="visit" hidden tabindex="-1">
+        <div class="between"><h3 data-bn="ফ্ল্যাট দেখার সময়">Request a viewing</h3><button id="cancel" type="button" data-bn="বন্ধ করুন">Close</button></div>
+        <p id="selection"></p>
+        <form id="schedule">
+          <label><span data-bn="দিন">Day</span><select id="date" required></select></label>
+          <label><span data-bn="সময়">Time</span><select id="time" required></select></label>
+          <button class="primary" data-bn="ভিজিটের অনুরোধ করুন">Request visit</button>
+        </form>
+        <small data-bn="ডেমো মাত্র। কোনও আসল ভিজিট বুক হবে না।">Demo only. No real appointment is booked.</small>
+        <p role="alert" id="warning"></p>
+      </div>
+    </section>
+    <section id="history" tabindex="-1">
+      <h2  data-bn="আমার ভিজিট">My visits</h2>
+      <p id="status" role="status"></p>
+      <div id="list"></div>
+    </section>
+    <section id="location">
+      <h2  data-bn="অফিসের সময় ও ঠিকানা">Office hours &amp; location</h2>
+      <div class="info">
+        <div><strong  data-bn="নিউ টাউন, কলকাতা">New Town, Kolkata</strong>
+          <p  data-bn="মঙ্গলবার থেকে রবিবার সকাল ১০টা থেকে সন্ধ্যা ৬টা। সোমবার বন্ধ।">Tuesday to Sunday, 10 am to 6 pm. Closed on Mondays.</p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=New+Town+Kolkata+India" target="_blank" rel="noopener" data-bn="গুগল ম্যাপে নিউ টাউন দেখুন">View New Town on Google Maps</a>
+        </div>
+        <div><strong  data-bn="ফ্ল্যাট দেখার আগে">Before a viewing</strong><p  data-bn="এজেন্ট আগে দেখা করার জায়গা জানাবেন। এখানে সব ফ্ল্যাট ও দাম উদাহরণ মাত্র।">A real agent would confirm the meeting point before the visit. All properties and prices here are examples.</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span data-bn="Eastside Homes একটি কাল্পনিক ব্যবসা।">Eastside Homes is a fictional business.</span>
+  <a href="../#work" data-bn="Union Studio-তে ফিরুন">Back to Union Studio</a>
+</div></footer>
+</body>
+</html>

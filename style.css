@@ -122,11 +122,15 @@ body:has(dialog[open]){overflow:hidden}
   #types button{font-size:.81rem;padding-inline:5px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
-#projects img[src="parkside-auto/workshop.webp"],#projects img[src="banyan-classes/classroom.webp"],#projects img[src="fold-and-pack/cartons.webp"]{padding:0;object-fit:cover;mix-blend-mode:normal}
+#projects .cover img{padding:0;object-fit:cover;mix-blend-mode:normal}
 @media(min-width:960px){
-  #projects:has(>article:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
-  #projects:has(>article:nth-child(3):last-child) h3{font-size:clamp(1.75rem,2.65vw,2.4rem)}
+  #projects:has(>article:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 26px}
+  #projects:has(>article:nth-child(3)) h3{font-size:clamp(1.75rem,2.65vw,2.4rem)}
   #projects article{display:flex;flex-direction:column}
   #projects article>div:last-child{display:flex;flex-direction:column;flex:1}
   #projects article p{flex:1}
 }
+#projects .whatsapp-project a::after{content:none}
+#projects .whatsapp-project div>div{display:flex;gap:0 16px;flex-wrap:wrap}
+#projects .whatsapp-project a+a{color:#10633b}
+@media(max-width:730px){#projects{row-gap:36px}}

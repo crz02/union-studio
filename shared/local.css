@@ -1,0 +1,132 @@
+* {box-sizing:border-box}
+:root {--ink:#172b3a;--accent:#194d80;--wash:#f0f6fb;--line:#d2dee6;--muted:#445767}
+body.pharmacy {--ink:#103533;--accent:#006751;--wash:#edf9f5;--line:#cbdfda;--muted:#42605b}
+body {margin:0;font:16px/1.48 Arial,Helvetica,sans-serif;color:var(--ink)}
+.wrap {width:min(92%,1100px);margin:auto}
+h1,h2,h3,p {margin:0}
+h1,h2,h3 {line-height:1.24}
+h1 {font-size:clamp(25px,2.65vw,34px);margin-bottom:9px}
+h2 {font-size:23px;margin-bottom:6px}
+h3 {font-size:18px}
+p,small {color:var(--muted)}
+small {font-size:14px}
+a,summary {color:var(--accent);text-underline-offset:3px}
+button,select,input {font:inherit;color:var(--ink);accent-color:var(--accent)}
+button,label,summary,select {cursor:pointer}
+button,.primary {display:inline-block;border:1px solid var(--accent);border-radius:5px;background:white;color:var(--accent);padding:9px 15px;line-height:1.4;font-weight:bold;text-decoration:none;text-align:center}
+button:hover {background:var(--wash)}
+.primary {background:var(--accent);color:white}
+.primary:hover {background:var(--ink)}
+:disabled,:disabled:hover {cursor:default;background:#e6ebef;border-color:#d9dfe2;color:#485865}
+:focus-visible {outline:3px solid #b45a00;outline-offset:3px}
+[hidden]{display:none!important}
+.bar,nav,.brand,.actions,footer .wrap,.between {display:flex;align-items:center;gap:22px}
+.bar {padding:13px 0}
+.brand,nav a {text-decoration:none;font-weight:bold;color:var(--ink)}
+.brand {gap:9px;font-size:23px}
+.demo {margin-right:auto;color:var(--muted);font-size:14px;padding:1px 6px;border:1px solid var(--line);border-radius:4px}
+nav a {padding:10px 0}
+nav a:hover {text-decoration:underline}
+#language {min-height:42px;padding:6px 13px}
+.intro,footer {background:var(--wash)}
+.intro {border-block:1px solid var(--line)}
+.intro .wrap,.columns,.info {display:grid;grid-template-columns:1.16fr 1fr;gap:32px}
+.intro .wrap {align-items:center;padding:20px 0}
+.intro img {display:block;width:100%;height:204px;object-fit:cover;border-radius:6px}
+.intro p {font-size:17px;margin-top:4px}
+.actions {flex-wrap:wrap;gap:14px;margin-top:15px}
+.between,footer .wrap {justify-content:space-between;gap:10px}
+section {padding-block:24px}
+section + section,form + section {border-top:1px solid var(--line)}
+.info {margin-top:14px}
+.info p {margin:5px 0}
+footer .wrap {padding:18px 0;flex-wrap:wrap}
+:lang(bn) {line-height:1.55}
+select {display:block;border-radius:4px;border:1px solid #889ea9;background:white;min-height:44px;width:100%;padding:8px;font-weight:normal}
+label {font-weight:bold}
+label select {margin-top:5px}
+.filters {display:grid;grid-template-columns:1fr 1fr 1fr auto;align-items:end;gap:12px;margin:14px 0}
+.check {display:flex;align-items:center;gap:8px;min-height:44px;padding:6px}
+.check input {margin:0;width:20px;height:20px}
+#results {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}
+.listing {display:grid;grid-template-columns:34% 1fr;gap:15px;padding:12px;border:1px solid var(--line);border-radius:6px}
+.room {width:100%;min-height:140px;border-radius:4px;background:url('../eastside-homes/rooms.webp') no-repeat;background-size:306% 204%;align-self:center;aspect-ratio:1}
+.listing p {font-size:15px;margin:4px 0}
+.listing strong {font-size:18px;color:var(--accent)}
+.listing .actions {margin-top:10px;gap:8px}
+.listing button {padding:8px 12px;font-size:15px}
+.listing [aria-pressed=true] {background:var(--wash)}
+#visit {background:var(--wash);padding:18px;border-radius:6px;margin-top:18px}
+#visit form {display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-top:13px}
+#visit small,form small {display:block;margin-top:9px}
+.columns {padding:24px 0;align-items:start}
+.columns section {padding:0}
+.columns #basket {border:1px solid var(--line);background:var(--wash);padding:19px;border-radius:6px}
+.products {border-top:1px solid var(--line);margin-top:14px}
+.product {padding:13px 0;border-bottom:1px solid var(--line)}
+.product select {width:82px}
+.product label {font-size:17px}
+.product strong {margin-left:8px;color:var(--accent)}
+.product p {font-size:15px;margin-top:3px}
+#basket label {display:block;margin-top:14px}
+#basket button {width:100%;margin-top:15px}
+#bill .between {margin:7px 0}
+.total {border-top:1px solid var(--line);padding-top:9px;font-size:18px;font-weight:bold}
+#history:focus,#visit:focus {outline:none}
+.receipt {margin-top:13px;border:1px solid var(--line);padding:16px;border-radius:6px;max-width:750px}
+.receipt p {margin:5px 0}
+summary {padding:8px 0;font-weight:bold}
+details {margin-block:5px}
+details button {margin-top:6px}
+@media(max-width:960px) {
+ .wrap {width:94%}
+ .bar,nav {gap:14px}
+ .listing {grid-template-columns:29% 1fr;gap:10px}
+ .room {min-height:0;align-self:start}
+ .intro .wrap,.columns,.info {gap:18px}
+ .brand {font-size:20px}
+}
+@media(max-width:800px) {
+ .wrap {width:92%}
+ .bar {flex-wrap:wrap;gap:6px;padding:9px 0 0}
+ nav {order:3;width:100%;justify-content:space-between;gap:6px;font-size:15px}
+ .brand {gap:6px}
+ .brand img {width:32px;height:auto}
+ .intro .wrap,.columns,.info {display:block}
+ .intro .wrap,section,.columns {padding:18px 0}
+ .intro img {display:none}
+ .intro p {font-size:16px}
+ .actions {font-size:15px;gap:12px;margin-top:13px}
+ h2 {font-size:21px}
+ .filters,#visit form {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #visit form button {grid-column:1/-1}
+ #results {grid-template-columns:1fr}
+ .listing {grid-template-columns:minmax(80px,27%) 1fr}
+ .columns #basket,.info div+div {margin-top:18px}
+ .product select {width:72px}
+}
+@media(max-width:440px) {
+ .brand {font-size:18px}
+ .brand img {width:27px}
+ .demo {padding-inline:4px;font-size:12px}
+ #language {padding:6px 8px;font-size:15px}
+ .actions {gap:10px;font-size:14px}
+ .primary {padding-inline:11px}
+ .listing {display:block;padding:12px}
+ .room {float:right;width:80px;margin:0 0 6px 6px}
+ .listing .actions {clear:both}
+ .listing p {font-size:14px}
+ .filters {gap:8px}
+ .check {font-size:15px;padding-inline:0}
+ .columns #basket,#visit,.receipt {padding:13px}
+ .product label {font-size:16px}
+ .product strong {margin-left:4px}
+}
+@media(max-width:365px) {
+ .brand {font-size:16px;gap:3px}
+ .brand img {width:22px}
+ .bar {gap:4px}
+ nav {font-size:14px}
+ #visit form {grid-template-columns:1fr}
+ .actions {gap:8px}
+}
