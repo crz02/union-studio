@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Banyan Classes | Coaching in New Town, Kolkata | Union Studio demo</title>
+  <meta name="description" content="Compare courses, monthly fees and batch timings. Try a free class registration in English or Bengali at this fictional coaching centre.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="book.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="classes.css">
+  <script defer src="trials.js"></script>
+</head>
+<body id="home">
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home"><img src="book.svg" alt="" width="40" height="40">Banyan Classes</a>
+    <span class="demo" data-bn="ডেমো">Demo</span>
+    <nav aria-label="Main">
+      <a href="#courses" data-bn="কোর্স ও ফি">Courses &amp; fees</a>
+      <a href="#trial" data-bn="ফ্রি ক্লাস">Free trial</a>
+      <a href="#registrations" data-bn="আমার ক্লাস">My trials</a>
+    </nav>
+    <button type="button" id="language" lang="bn">বাংলা</button>
+  </div>
+</header>
+<main>
+  <div class="intro">
+    <div class="wrap">
+      <div>
+        <h1 data-bn="নিউ টাউন, কলকাতায় কোচিং ক্লাস">Coaching classes in New Town, Kolkata</h1>
+        <p data-bn="দশম শ্রেণির অঙ্ক, দ্বাদশ শ্রেণির পদার্থবিদ্যা ও স্পোকেন ইংলিশ।">Class 10 maths, Class 12 physics and spoken English.</p>
+        <p data-bn="ভর্তির আগে বিনামূল্যে একটি ক্লাস করে দেখুন।">Try a class for free before you enrol.</p>
+        <div class="actions">
+          <a class="primary" href="#courses" data-bn="কোর্স বেছে নিন">Choose a course</a>
+          <a href="#centre" data-bn="ঠিকানা ও সময়">Location &amp; hours</a>
+        </div>
+      </div>
+      <img src="classroom.webp" width="500" height="225" alt="" fetchpriority="high">
+    </div>
+  </div>
+  <div class="wrap">
+    <noscript>Enable JavaScript to try a registration. See regular batch times and monthly fees below.</noscript>
+    <form id="courses" autocomplete="off">
+      <section aria-labelledby="courseHeading">
+        <h2 id="courseHeading" data-bn="কোর্স ও মাসিক ফি">Courses &amp; monthly fees</h2>
+        <p data-bn="নিয়মিত ব্যাচের সময় দেখে একটি কোর্স বেছে নিন।">Check the regular batch timings and select a course.</p>
+        <div role="radiogroup" aria-labelledby="courseHeading">
+          <label class="course">
+            <input type="radio" name="course" value="maths" data-days="1,4" data-hour="17" data-minutes="60" checked>
+            <span><strong data-bn="দশম শ্রেণির অঙ্ক">Class 10 maths</strong><small data-bn="সোম ও বৃহস্পতি · বিকেল ৫টা–৬টা">Mon &amp; Thu · 5 pm – 6 pm</small>
+              <small data-bn="বীজগণিত, জ্যামিতি ও পরীক্ষার প্রস্তুতি">Algebra, geometry and exam practice</small></span>
+            <b>₹1,200</b>
+          </label>
+          <label class="course">
+            <input type="radio" name="course" value="physics" data-days="2,5" data-hour="19" data-minutes="60">
+            <span><strong data-bn="দ্বাদশ শ্রেণির পদার্থবিদ্যা">Class 12 physics</strong><small data-bn="মঙ্গল ও শুক্র · সন্ধ্যা ৭টা–৮টা">Tue &amp; Fri · 7 pm – 8 pm</small>
+              <small data-bn="তড়িৎ, আলোকবিদ্যা ও গাণিতিক সমস্যা">Electricity, optics and numerical problems</small></span>
+            <b>₹1,500</b>
+          </label>
+          <label class="course">
+            <input type="radio" name="course" value="english" data-days="3,6" data-hour="15" data-minutes="45">
+            <span><strong data-bn="স্পোকেন ইংলিশ">Spoken English</strong><small data-bn="বুধ ও শনি · বিকেল ৩টা–৩টা ৪৫">Wed &amp; Sat · 3 pm – 3:45 pm</small>
+              <small data-bn="কথোপকথন, উচ্চারণ ও রোল প্লে">Conversation, pronunciation and role play</small></span>
+            <b>₹900</b>
+          </label>
+        </div>
+        <p class="note" data-bn="সব ফি উদাহরণ হিসেবে দেওয়া। ফ্রি ক্লাসের জন্য কোনও টাকা দিতে হবে না।">Sample fees per month. No payment is needed for the trial.</p>
+      </section>
+      <section id="trial" aria-labelledby="trialHeading">
+        <h2 id="trialHeading" data-bn="ফ্রি ক্লাসের রেজিস্ট্রেশন">Free trial registration</h2>
+        <div aria-live="polite">
+          <h3 id="subject"></h3>
+          <p id="lesson"></p>
+        </div>
+        <label for="date" data-bn="ক্লাসের দিন ও সময়">Trial date &amp; time</label>
+        <select id="date" required></select>
+        <label for="role" data-bn="কে রেজিস্ট্রেশন করছেন?">Who is registering?</label>
+        <select id="role">
+          <option value="student" data-bn="শিক্ষার্থী">Student</option>
+          <option value="parent" data-bn="অভিভাবক">Parent or guardian</option>
+        </select>
+        <button id="register" class="primary" disabled>Request a free trial</button>
+        <p class="note" data-bn="এটি একটি ডেমো। আসল ক্লাসে কোনও আসন বুক হবে না।">Demo only. This won’t book a real seat.</p>
+        <p id="error" role="alert"></p>
+      </section>
+    </form>
+    <section id="registrations" tabindex="-1" aria-labelledby="myTitle">
+      <h2 id="myTitle" data-bn="আমার ফ্রি ক্লাস">My trials</h2>
+      <p id="status" role="status"></p>
+      <div id="list"></div>
+    </section>
+    <section id="centre">
+      <h2 data-bn="কোচিং সেন্টারের তথ্য">Centre information</h2>
+      <div class="info">
+        <div><b data-bn="নিউ টাউন, কলকাতা">New Town, Kolkata</b>
+          <p data-bn="সোম থেকে শনি, দুপুর ২টো–রাত ৮টা। রবিবার বন্ধ।">Mon–Sat, 2 pm to 8 pm. Closed on Sundays.</p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=New+Town+Kolkata+India" target="_blank" rel="noopener" data-bn="ম্যাপে নিউ টাউন দেখুন">View New Town on Google Maps</a>
+        </div>
+        <div><b data-bn="প্রথম ক্লাসের জন্য">For your first class</b>
+          <p data-bn="খাতা ও কলম সঙ্গে আনুন। ক্লাস শুরুর ৫ মিনিট আগে রিসেপশনে আসুন।">Bring a notebook and pen. Check in at reception 5 minutes before class.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span data-bn="ব্যানিয়ান ক্লাসেস একটি কাল্পনিক কোচিং সেন্টার।">Banyan Classes is a fictional coaching centre.</span>
+  <a href="../#work" data-bn="Union Studio-তে ফিরুন">Back to Union Studio</a>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,95 @@
+* { box-sizing:border-box }
+body { margin:0; font:16px/1.48 Arial,Helvetica,sans-serif; color:#172e2a }
+.wrap { width:min(92%,1100px); margin:auto }
+a,summary { color:#095b48; text-underline-offset:3px }
+button,select { font:inherit }
+button,select,summary,.course,input { cursor:pointer }
+button,.primary,.button { background:white; color:#105b48; font-weight:bold; border:1px solid #97bbb0; border-radius:5px; padding:10px 16px; text-align:center; text-decoration:none }
+button:hover,.button:hover { background:#edf7f2 }
+.primary { background:#106049; color:#fff; border-color:#106049 }
+.primary:hover { background:#084833 }
+:focus-visible { outline:3px solid #b66400; outline-offset:3px }
+header { border-bottom:1px solid #dce7e2 }
+.bar,.brand,nav,.actions,footer .wrap { display:flex; align-items:center; gap:24px }
+.bar { padding:13px 0 }
+.brand,nav a { font-weight:bold; text-decoration:none; color:#143932 }
+.brand { font-size:23px; gap:9px }
+.demo { margin-right:auto; color:#445c54; font-size:14px; padding:1px 6px; border:1px solid #c0d2c9; border-radius:4px }
+#language { min-height:42px; padding:6px 15px }
+nav a { padding:9px 0 }
+nav a:hover { text-decoration:underline }
+h1,h2,h3,p { margin:0 }
+h1,h2,h3 { line-height:1.25 }
+h1 { font-size:clamp(26px,2.6vw,34px); margin-bottom:10px; color:#113e33 }
+h2 { font-size:23px; margin-bottom:7px }
+h3 { font-size:18px }
+p,small { color:#425952 }
+.intro,footer { background:#eff7f2 }
+.intro .wrap,form,.info { display:grid; grid-template-columns:1.15fr 1fr; gap:32px }
+.intro .wrap { align-items:center; padding:22px 0 }
+.intro img { display:block; width:100%; height:220px; object-fit:cover; border-radius:6px }
+.intro p { font-size:17px; margin-top:3px }
+.actions { margin-top:17px; gap:18px; flex-wrap:wrap }
+form { padding:26px 0; align-items:start }
+form section { min-width:0 }
+[role=radiogroup] { margin-top:14px; border-top:1px solid #cad8d1 }
+.course { padding:14px 12px; display:grid; grid-template-columns:auto 1fr auto; gap:13px; align-items:start; border-bottom:1px solid #cad8d1 }
+.course:hover,.course:has(:checked) { background:#eff8f3 }
+input { width:20px; height:20px; margin:3px 0; accent-color:#106049 }
+.course strong,.course b { font-size:18px }
+small { display:block; font-size:15px; margin-top:3px }
+small:first-of-type { font-weight:bold; color:#175745 }
+.note { font-size:14px; margin-top:10px }
+#trial { padding:20px 22px; border:1px solid #c4d6ce; border-radius:6px }
+#trial h3 { margin:13px 0 4px; color:#105b48 }
+#trial label { display:block; margin-top:13px; font-weight:bold }
+select { display:block; width:100%; padding:9px; margin-top:4px; background:white; color:inherit; height:46px; border-radius:4px; border:1px solid #849e95 }
+#register { width:100%; margin-top:18px }
+#trial .note { text-align:center }
+#error { color:#96320a }
+#registrations,#centre { padding:23px 0; border-top:1px solid #d2dfd8 }
+#registrations:focus { outline:0 }
+article { margin-top:14px; padding:16px; border:1px solid #c4d6ce; border-radius:6px }
+article p,.info p { margin:5px 0 }
+article .actions { gap:10px; margin-top:10px }
+summary { font-weight:bold; padding:10px 0 }
+details button { margin-bottom:8px }
+.info { margin-top:14px }
+footer .wrap { padding:18px 0; flex-wrap:wrap; justify-content:space-between; gap:6px }
+:lang(bn) { line-height:1.55 }
+@media(max-width:900px) {
+  .wrap { width:94% }
+  .bar,nav { gap:14px }
+  .intro .wrap,form,.info { gap:18px; grid-template-columns:1fr 1fr }
+  .course { padding:12px 6px; gap:8px }
+  #trial { padding:16px }
+}
+@media(max-width:760px) {
+  .wrap { width:92% }
+  .bar { flex-wrap:wrap; gap:7px; padding:10px 0 0 }
+  .brand { font-size:20px; gap:6px }
+  .brand img { width:33px; height:auto }
+  nav { order:3; width:100%; justify-content:space-between; font-size:15px; gap:6px }
+  .intro .wrap,form,.info { display:block }
+  .intro .wrap,form,#registrations,#centre { padding:18px 0 }
+  .intro img { display:none }
+  .intro p { font-size:16px }
+  h1 { font-size:25px }
+  h2 { font-size:21px }
+  .actions { font-size:15px; gap:12px; margin-top:13px }
+  .intro .primary { padding:10px 12px }
+  #trial,.info div+div { margin-top:18px }
+  article .actions>* { flex:auto }
+}
+@media(max-width:390px) {
+  .brand { font-size:18px }
+  .brand img { width:28px }
+  #language { padding:6px 8px; font-size:15px }
+  .bar { gap:4px }
+  .demo { font-size:12px; padding:1px 4px }
+  .course strong,.course b { font-size:16px }
+  .course { padding-inline:3px }
+  .actions { font-size:14px; gap:9px }
+  #trial { padding:12px }
+  small,nav { font-size:14px }
+}

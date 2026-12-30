@@ -32,3 +32,11 @@ The garage in `parkside-auto/` is fictional. The workshop photo is AI-generated.
 The demo uses the next five working days in Kolkata and one workshop bay. Pending and confirmed requests occupy time locally. Removing a booking frees that time. The owner preview only simulates confirmation in this browser. WhatsApp sharing lets visitors choose their own recipient. The map shows the neighbourhood. There is no shop address or phone number.
 
 Before using this for a client, verify the map pin, hours, prices and phone number. Replace the local demo with a private request destination and authenticated staff access. Use server-side availability checks for real reservations.
+
+## Banyan Classes
+
+The second concept in `banyan-classes/` is a fictional coaching centre in New Town. Its classroom photo is AI-generated. The monthly fees and schedules are examples. The map opens the neighbourhood only. Update the course labels, price, regular batch hours and radio data attributes together in index.html. Day numbers use Sunday 0 through Saturday 6. Hours use Kolkata time. Trial topics and the two-week calendar are in trials.js.
+
+The browser keeps one demo request per course. The centre owner view is a local simulation. Changing the requested date requires a fresh confirmation. No student contact information is collected. WhatsApp opens a draft for a recipient the visitor chooses. Use a private registration service, verified staff accounts and real class capacity for a live client.
+
+Run `node checks/classes.test.cjs` and `node checks/garage.test.cjs` before publishing.

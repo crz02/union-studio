@@ -12,6 +12,14 @@ window.studio = {
       image: "parkside-auto/workshop.webp",
       url: "./parkside-auto/"
     },
+    {
+      title: "Banyan Classes",
+      type: "Concept",
+      sector: "Coaching centre · New Town",
+      description: "Compare monthly fees and batch timings, request a free trial class and see how the centre reserves a seat.",
+      image: "banyan-classes/classroom.webp",
+      url: "./banyan-classes/"
+    },
     // {
     //   title: "Project name",
     //   type: "Concept",
