@@ -18,16 +18,29 @@ function el(tag,text) {
 for(const project of config.projects || []) {
   if (!project.title || !project.description) continue;
   const card = document.createElement('article');
-  if(project.image) {
+  const copy = el('div', '');
+  const label = project.type === 'Client work' ? 'Client work' : 'Concept';
+  copy.append(el('small', [label, project.sector].filter(Boolean).join(' · ')),
+    el('h3', project.title), el('p', project.description));
+  const linked = /^(https:\/\/|\.\/)/i.test(project.url || '');
+  if (linked) {
+    const link = el('a', 'View website ↗');
+    link.href = project.url;
+    link.setAttribute('aria-label', 'View ' + project.title + ' website');
+    copy.append(link);
+  }
+  if (project.image) {
+    const cover = el('div', '');
+    cover.className = 'cover';
     const img = new Image();
-    img.alt=project.title+' website preview'; img.loading='lazy';
-    img.onerror=()=>img.remove(); img.src=project.image; card.append(img);
+    img.alt = '';
+    img.loading = 'lazy';
+    img.onerror = () => cover.remove();
+    img.src = project.image;
+    cover.append(img);
+    card.append(cover);
   }
-  const label = project.type==='Client work'?'Client work':'Concept';
-  card.append(el('small',[label,project.sector].filter(Boolean).join(' · ')),el('h3',project.title),el('p',project.description));
-  if(/^https:\/\//i.test(project.url || '')) {
-    const link=el('a','View website');link.href=project.url;link.target='_blank';link.rel='noopener noreferrer';card.append(link);
-  }
+  card.append(copy);
   byId('projects').append(card);
   byId('workLink').hidden=byId('work').hidden=false;
 }

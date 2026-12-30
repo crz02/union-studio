@@ -18,3 +18,9 @@ Manage enquiries from the Responses tab in Google Forms. Keep the response sheet
 ## Editing
 
 Update the copy, fees and related FAQ together in index.html. If you rename a package, update its Google Forms choice and corresponding prefilled link in index.html. Sample enquiry choices live in main.js. The tram is an AI-generated editorial illustration created for the site.
+
+## Parkside Auto
+
+The first self-initiated website is in `parkside-auto/`. Its booking flow uses illustrative services, prices and opening hours. It calculates estimates locally and sends no customer data. The garage, service availability and illustration are fictional. The garage artwork was generated for this project.
+
+Keep the service menu, booking model and Union Studio walkthrough consistent when changing rates. Run `node checks/garage.test.cjs` to verify the combinations and dates before publishing.

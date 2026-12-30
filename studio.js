@@ -4,12 +4,20 @@ window.studio = {
   // Duplicate the example object below and remove the comment markers.
   // Use "Concept" for your own demo or "Client work" with permission.
   projects: [
+    {
+      title: "Parkside Auto",
+      type: "Concept",
+      sector: "Car service · Salt Lake",
+      description: "See how a neighbourhood garage could take bookings online. Combine services, compare the cost and pick a slot that fits the work.",
+      image: "parkside-auto/garage.webp",
+      url: "./parkside-auto/"
+    },
     // {
     //   title: "Project name",
     //   type: "Concept",
     //   sector: "Local business",
     //   description: "What can a visitor do with this website?",
-    //   image: "images/project.webp", // add the file in dist/images or omit this field
+    //   image: "images/project.webp", // add the file in images or omit this field
     //   url: "https://example.com"
     // },
   ]

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Parkside Auto — Kolkata garage concept by Union Studio</title>
+  <meta name="description" content="Try an interactive garage booking website by Union Studio. Compare car services, build an estimate and choose a sample slot in Salt Lake, Kolkata.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#123f34">
+  <link rel="icon" href="wheel.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="garage.css">
+  <script defer src="booking.js"></script>
+</head>
+<body id="top">
+  <div class="ribbon"><div class="wrap">
+    <span>Concept site · Demo bookings only</span><a href="../#work">Union Studio ↗</a>
+  </div></div>
+  <header class="wrap">
+    <a class="logo" href="#top"><img src="wheel.svg" width="66" height="42" alt="">Parkside Auto</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#services">Services</a><a href="#garage">Our garage</a><a href="#faq">FAQs</a>
+    </nav>
+    <button class="btn green" data-book>Book a service <span aria-hidden="true">↗</span></button>
+    <button id="menu" aria-expanded="false" aria-label="Menu" aria-controls="nav"><i></i><i></i></button>
+  </header>
+  <main>
+    <section class="wrap hero" aria-labelledby="intro">
+      <div>
+        <p class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Salt Lake, Kolkata</p>
+        <h1 id="intro">Car care,<br><em>close to <span>home.<svg viewBox="0 0 220 21" preserveAspectRatio="none" aria-hidden="true"><path fill="#d9441f" d="M2 16Q62-7 196 5l23 6Q92 3 4 21Z"/></svg></span></em></h1>
+        <p class="lead">From a quick wash to an oil change, see what’s included, check the price and pick a time that works for you.</p>
+        <div class="actions">
+          <button class="btn red" data-book>Book a service <span aria-hidden="true">→</span></button>
+          <a href="#services" class="text-link">View prices <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <img class="hero-art" src="garage.webp" alt="A yellow Kolkata taxi outside Parkside Auto, with Howrah Bridge behind it" width="1536" height="1024" fetchpriority="high">
+    </section>
+    <div class="strip"><div class="wrap">
+      <span><svg viewBox="0 0 24 24"><path d="M3 3h9l10 10-9 9L3 12Z"/><circle cx="8" cy="8" r="1.4"/></svg>Upfront pricing</span>
+      <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg>30–60 min per service</span>
+      <span><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>Pay at the garage</span>
+    </div></div>
+    <section class="wrap block" id="services">
+      <div class="label">Workshop menu</div>
+      <h2>Services &amp; prices</h2>
+      <div class="services">
+        <article>
+          <svg class="drawing" viewBox="0 0 82 62" aria-hidden="true">
+            <path fill="#ffca40" d="M14 49V35l6-6 5-13h32l5 13 6 6v14Z"/><path fill="#fffaf0" d="m23 29 5-10h26l5 10Z"/>
+            <path d="M15 34h-5m57 0h5M15 49v6h9v-6m33 0v6h9v-6M34 43h14"/><circle cx="24" cy="39" r="3" fill="white"/><circle cx="58" cy="39" r="3" fill="white"/>
+            <path d="M9 13h10m-5-5v10m53-9v12m-6-6h12M38 4v6m-3-3h6" stroke="#cf421c"/>
+          </svg>
+          <h3>Car wash</h3><p>Exterior foam wash, wheel cleaning and a hand dry.</p>
+          <div class="rate"><b>₹399</b>30 min</div>
+          <button class="btn outline" data-book="wash">Book car wash <span aria-hidden="true">→</span></button>
+        </article>
+        <article>
+          <svg class="drawing" viewBox="0 0 82 62" aria-hidden="true">
+            <circle cx="40" cy="31" r="25" fill="#cde9e6"/><circle cx="40" cy="31" r="20" fill="#fffaf0"/>
+            <path d="M40 30c-16-26 20-21 4-2m-3 3c30-15 18 21 2 4m-3-3c14 26-20 22-5 1m5-2c-27 15-21-20-2-4" fill="#7ac5ba"/><circle cx="40" cy="31" r="5" fill="#ffca40"/>
+            <path stroke="#cf421c" d="M63 9h10m-5-5v10M8 44v8m-4-4h8"/>
+          </svg>
+          <h3>AC check</h3><p>Cooling test, vent check and leak inspection. Repairs and gas refills cost extra.</p>
+          <div class="rate"><b>₹599</b>45 min</div>
+          <button class="btn outline" data-book="ac">Book AC check <span aria-hidden="true">→</span></button>
+        </article>
+        <article>
+          <svg class="drawing" viewBox="0 0 82 62" aria-hidden="true">
+            <path d="M16 26H6v15h13M30 21V11m-8 0h17" stroke-width="4"/>
+            <path fill="#fc7148" d="M15 47V24h6l4-5h14l4 5h5v7l23-14 4 4-26 25v4H18Z"/>
+            <path fill="#ffcb45" d="M39 37a6 6 0 1 1-12 0q0-3 6-10 6 7 6 10Zm37 0a4 4 0 1 1-8 0l4-8Z"/>
+          </svg>
+          <h3>Oil change</h3><p>Up to 3 litres of engine oil, a new oil filter and labour. We check compatibility first.</p>
+          <div class="rate"><b>₹1,299</b>60 min</div>
+          <button class="btn outline" data-book="oil">Book oil change <span aria-hidden="true">→</span></button>
+        </article>
+      </div>
+    </section>
+    <section class="garage" id="garage"><div class="wrap block pair">
+      <div><div class="label">Our garage</div><h2>Plan your visit</h2>
+      <p>Bring your car 10 minutes before your slot. We’ll check it with you and ask before doing any extra work.</p></div>
+      <dl><div><dt>Neighbourhood</dt><dd>Salt Lake, Kolkata</dd></div>
+      <div><dt>Monday – Saturday</dt><dd>9 am – 6 pm</dd></div>
+      <div><dt>Sunday</dt><dd>Closed</dd></div>
+      <div><dt>Payment</dt><dd>After service</dd></div></dl>
+    </div></section>
+    <section id="faq" class="wrap block pair">
+      <div><div class="label">FAQs</div><h2>Before you book</h2></div>
+      <div class="questions">
+        <details><summary>Can I combine services?</summary><p>Yes. Select one or more services in the booking window. You’ll see the total price and estimated time before you pick a slot.</p></details>
+        <details><summary>What if the car needs more work?</summary><p>The estimate covers the listed services. If the check reveals another issue, you can review the additional cost before approving any repairs.</p></details>
+        <details><summary>Can I book a real appointment here?</summary><p>Parkside Auto is a fictional garage created by <a href="../#work">Union Studio</a>. You can try every step without sharing contact details, reserving a real slot or paying anything.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><div><strong>Parkside Auto</strong><p>A fictional garage website by Union Studio.</p></div><a href="../#work">Back to Union Studio ↗</a></div></footer>
+  <dialog id="booking" aria-labelledby="stepTitle" aria-describedby="demoNote">
+    <div class="booking-head"><span id="step"></span><button id="close" aria-label="Close booking">×</button></div>
+    <div class="booking-body">
+      <h2 id="stepTitle" tabindex="-1"></h2>
+      <div id="fields"></div>
+      <div id="estimate" aria-live="polite"></div>
+      <div class="buttons"><button id="prev">Back</button><button id="next" class="btn red"></button></div>
+      <p id="demoNote">Demo only. No appointment or payment is made.</p>
+    </div>
+  </dialog>
+</body>
+</html>
